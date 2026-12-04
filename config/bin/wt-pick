@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pick a branch to open (or create) its worktree with worktrunk, then its tmux
+# Pick a branch to open (or create) its worktree with worktrunk, then its Rex
 # session (wt-open).
 # Lists branches with a worktree, then local branches, then remote-only ones.
 # Typing a name that matches nothing creates that branch from the base branch;
