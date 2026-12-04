@@ -157,7 +157,8 @@ alt-shift-semicolon = 'mode service'
 
 # App launcher
 alt-a = 'exec-and-forget open ~/Applications/ChatGPT.app'
-alt-b = 'exec-and-forget open /Applications/Zen.app'
+# alt-b = 'exec-and-forget open /Applications/Zen.app'
+alt-b = 'exec-and-forget open /Applications/Search.app'
 alt-c = 'exec-and-forget open /Applications/Notion\ Calendar.app'
 alt-d = 'exec-and-forget open /Applications/Figma.app'
 alt-e = 'exec-and-forget open /Applications/Spark\ Desktop.app'
@@ -241,6 +242,10 @@ if.app-name-regex-substring = 'Zen'
 run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
+if.app-name-regex-substring = 'Search'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
 if.app-name-regex-substring = 'WezTerm'
 run = 'move-node-to-workspace 2'
 
@@ -267,10 +272,6 @@ run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-name-regex-substring = 'Mail'
 run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Arc'
-run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Figma'
