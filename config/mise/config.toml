@@ -12,7 +12,6 @@ pi = ["latest"]
 pnpm = ["latest"]
 ruby = ["latest"]
 rust = "1.99.1"
-viteplus = ["latest"]
 worktrunk = ["latest"]
 
 [settings]
