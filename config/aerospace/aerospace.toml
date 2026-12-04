@@ -169,8 +169,8 @@ alt-e = [
 alt-m = 'exec-and-forget open /Applications/Spotify.app'
 alt-o = 'exec-and-forget open /Applications/OrbStack.app'
 alt-s = 'exec-and-forget open /Applications/Slack.app'
-alt-t = 'exec-and-forget open /Applications/Rex\ Beta.app'
-alt-v = 'exec-and-forget open /Applications/Safari.app'           # I only use Safari to consume DRM-protected
+alt-t = 'exec-and-forget open /Applications/Rex.app'
+alt-v = 'exec-and-forget open /Applications/Safari.app' # I only use Safari to consume DRM-protected
 alt-x = 'exec-and-forget open ~/Applications/X.app'
 
 alt-ctrl-r = 'exec-and-forget open /Applications/Raycast.app'
