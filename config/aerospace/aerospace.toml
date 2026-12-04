@@ -166,7 +166,7 @@ alt-e = [
   'exec-and-forget open ~/Applications/Fastmail.app',
   'exec-and-forget open ~/Applications/Gmail\ \(Andela\).app',
 ]
-alt-m = 'exec-and-forget open /Applications/Spotify.app'
+alt-m = 'exec-and-forget open ~/Applications/Spotify.app'
 alt-o = 'exec-and-forget open /Applications/OrbStack.app'
 alt-s = 'exec-and-forget open /Applications/Slack.app'
 alt-t = 'exec-and-forget open /Applications/Rex.app'
