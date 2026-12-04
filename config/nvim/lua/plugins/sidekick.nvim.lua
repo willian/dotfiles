@@ -47,7 +47,7 @@ return {
   opts = {
     cli = {
       mux = {
-        backend = vim.env.REX_SESSION and "rex" or "tmux",
+        backend = vim.env.REX_BLOCK and "rex" or "tmux",
         create = "split",
         enabled = true,
         split = { size = 0.40 },

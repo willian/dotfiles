@@ -1,4 +1,4 @@
-local rex = vim.env.REX_SESSION ~= nil
+local rex = vim.env.REX_BLOCK ~= nil
 
 return {
   "vim-test/vim-test",

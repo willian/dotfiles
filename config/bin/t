@@ -6,7 +6,7 @@
 set -u
 shopt -s nullglob
 
-rex=${REX_SESSION:+1}
+rex=${REX_BLOCK:+1}
 wt_icon=$''
 
 # Worktrees under ~/Code, in the <repo>__worktrees dirs worktrunk's config puts

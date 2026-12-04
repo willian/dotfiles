@@ -10,7 +10,7 @@ import { openSync, writeSync } from 'node:fs';
 export default {
   id: 'rex-status',
   setup(ctx: Context) {
-    if (!process.env.REX_SESSION) return;
+    if (!process.env.REX_BLOCK) return;
 
     let tty: number;
     try {
