@@ -153,3 +153,8 @@
 [rerere]
 	enabled = true    # Record and reuse conflict resolutions
 	autoupdate = true # Apply stored conflict resolutions automatically
+
+# Andela repos, clones and worktrees alike, commit as the Andela identity.
+# Last in the file so it overrides [user] above.
+[includeIf "gitdir:~/Code/Andela/"]
+  path = ~/dotfiles/gitconfig-andela
