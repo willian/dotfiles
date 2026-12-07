@@ -22,6 +22,12 @@ pnpm exec husky
 (cd frontend && pnpm install)
 """
 
+# Standard-library Python with nothing to install: CI tests each component with
+# `uv run --with pytest` on 3.12. This warms uv's cache for that, and fails
+# early if uv is missing.
+[projects."andela-github/andela-technology/andela-method"]
+pre-start = "uv run --quiet --python 3.12 --with pytest python -c ''"
+
 [projects."/Users/willian/Code/Enveloti/enveloti"]
 pre-start = """
 set -e
