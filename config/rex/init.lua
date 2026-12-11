@@ -44,7 +44,7 @@ popup("gh_dash", "Open gh dash", { "mise", "exec", "--", "gh", "dash" })
 -- Worktrees, as tmux's prefix S/D/C popups
 local bin = os.getenv("HOME") .. "/.config/bin/"
 local mid = { 0.15, 0.2, 0.7, 0.6 }
-popup("t", "Pick session or worktree", { bin .. "t" }, mid)
+popup("session_pick", "Pick session or worktree", { bin .. "session-pick" }, mid)
 popup("wt_pick", "Pick or create worktree", { "mise", "exec", "--", bin .. "wt-pick" }, mid)
 popup("wt_remove", "Remove worktrees", { "mise", "exec", "--", bin .. "wt-remove" }, mid)
 popup(
@@ -78,7 +78,7 @@ rex.bind("cmd+shift+d", "wt_remove")
 rex.bind("cmd+shift+c", "wt_prune")
 
 -- Sessions
-rex.bind("cmd+k", "t")
+rex.bind("cmd+k", "session_pick")
 rex.bind("cmd+l", "sex_last")
 
 -- Neovim
