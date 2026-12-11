@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Session picker: sesh sessions/configs/zoxide plus worktrunk worktrees across repos.
-# Runs in a Rex floating pane and lists Rex sessions through sex.
+# Runs in a Rex floating pane.
 # Lines are "display<TAB>name<TAB>worktree path<TAB>path<TAB>main checkout path"
 # (worktree path and main checkout only on worktrees).
 set -u
@@ -23,10 +23,9 @@ worktrees() {
   done
 }
 
-# "display<TAB>path" per entry, from sex (-t meaning its Rex sessions)
+# "display<TAB>path" per entry
 entries() {
-  local a=("${@/#-t/-r}")
-  paste <(sex list -i "${a[@]}") <(sex list -j "${a[@]}" | jq -r '.[].path')
+  sesh list --icons --hide-duplicates --format $'{name}\t{path}' "$@"
 }
 
 # sesh entries (path in the 4th field), minus the worktrees' sessions (listed as worktrees instead)
@@ -89,5 +88,5 @@ if [ -n "$worktree" ]; then
     read -r _
   }
 else
-  sex connect "$(cut -f2 <<<"$picked")"
+  sesh connect "$(cut -f2 <<<"$picked")"
 fi

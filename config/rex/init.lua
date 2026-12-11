@@ -1,4 +1,3 @@
-require("sex").setup()
 require("fzf-url").setup()
 
 local terminal = "com.superlogical.terminal"
@@ -54,6 +53,30 @@ popup(
   { 0.25, 0.25, 0.5, 0.5 }
 )
 
+-- Switches back to the session shown before the current one. Rex actions don't
+-- get the shell's PATH, so sesh is called by its full path and given the
+-- directory of the rex CLI it calls.
+local rex_dir = os.getenv("HOME")
+  .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+rex.action({
+  name = "sesh_last",
+  title = "Switch to last session",
+  run = function(ctx)
+    local r = rex.exec({ "/opt/homebrew/bin/sesh", "last" }, {
+      env = {
+        HOME = os.getenv("HOME"),
+        PATH = "/opt/homebrew/bin:/usr/bin:/bin:" .. rex_dir,
+        REX_BLOCK = ctx.block_id,
+        SESH_REX_CLIENT = ctx.client_id or "",
+      },
+      timeout = 10,
+    })
+    if not (r and r.ok) then
+      error(r and r.stderr or "sesh last failed", 0)
+    end
+  end,
+})
+
 -- Types text into the focused pane, like Ghostty's `text:` keybinds.
 local function send(text)
   return function(ctx)
@@ -79,7 +102,7 @@ rex.bind("cmd+shift+c", "wt_prune")
 
 -- Sessions
 rex.bind("cmd+k", "session_pick")
-rex.bind("cmd+l", "sex_last")
+rex.bind("cmd+l", "sesh_last")
 
 -- Neovim
 rex.bind("cmd+shift+f", send("\27 sg\n")) -- live grep

@@ -1,5 +1,4 @@
 [tools]
-"github:rtuszik/sex" = "latest"
 bun = ["latest"]
 claude-code = ["latest"]
 codex = ["latest"]

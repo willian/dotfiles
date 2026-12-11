@@ -10,4 +10,4 @@ if ! rex ls --json | jq -e --arg n "$name" '.sessions[] | select(.label == $n)' 
   rex new "$name" -c "$2" >/dev/null
   printf 'nvim\n' | rex send -s "$name"
 fi
-exec sex connect "$name"
+exec sesh connect "$name"
