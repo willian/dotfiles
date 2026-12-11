@@ -185,7 +185,7 @@ This will symlink the configuration files to their appropriate locations.
 | `Cmd + l` | Last session |
 | `Cmd + g` | Open lazygit |
 | `Cmd + d` | Open lazydocker |
-| `Cmd + o` | Open URLs (fzf-url) |
+| `Cmd + o` | Open URLs (sesh url) |
 
 **Neovim Shortcuts**
 

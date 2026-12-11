@@ -1,5 +1,9 @@
 #:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
 
+# Scrollback lines `sesh url` searches besides the visible screen
+[url]
+history = 2000
+
 [default_session]
 startup_command = "nvim"
 preview_command = "eza --all --color=always --git --group-directories-first --icons --no-filesize --no-permissions --no-time --no-user -l -s Name {}"

@@ -1,5 +1,3 @@
-require("fzf-url").setup()
-
 local terminal = "com.superlogical.terminal"
 
 -- The focused pane's directory: what its shell last reported, else where its
@@ -39,6 +37,7 @@ end
 popup("lazygit", "Open lazygit", { "lazygit" })
 popup("lazydocker", "Open lazydocker", { "lazydocker" })
 popup("gh_dash", "Open gh dash", { "mise", "exec", "--", "gh", "dash" })
+popup("sesh_url", "Open URL", { "sesh", "url" }, { 0.2, 0.35, 0.6, 0.3 })
 
 -- Worktrees, as tmux's prefix S/D/C popups
 local bin = os.getenv("HOME") .. "/.config/bin/"
@@ -93,7 +92,7 @@ rex.bind("cmd+shift+n", "pane.split.down")
 rex.bind("cmd+g", "lazygit")
 rex.bind("cmd+shift+g", "gh_dash")
 rex.bind("cmd+d", "lazydocker")
-rex.bind("cmd+o", "fzf_url")
+rex.bind("cmd+o", "sesh_url")
 
 -- Worktrees
 rex.bind("cmd+shift+s", "wt_pick")
