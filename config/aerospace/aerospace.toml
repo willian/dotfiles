@@ -18,7 +18,7 @@ exec-on-workspace-change = [
 start-at-login = true
 
 # Version 1 inferred these from workspace key bindings.
-persistent-workspaces = ['1', '2', '3', '4', '5', '6']
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7']
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -138,6 +138,7 @@ alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
 alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = ['move-node-to-workspace 1', 'workspace 1']
@@ -146,6 +147,7 @@ alt-shift-3 = ['move-node-to-workspace 3', 'workspace 3']
 alt-shift-4 = ['move-node-to-workspace 4', 'workspace 4']
 alt-shift-5 = ['move-node-to-workspace 5', 'workspace 5']
 alt-shift-6 = ['move-node-to-workspace 6', 'workspace 6']
+alt-shift-7 = ['move-node-to-workspace 7', 'workspace 7']
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
@@ -156,22 +158,14 @@ alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 alt-shift-semicolon = 'mode service'
 
 # App launcher
-alt-a = 'exec-and-forget open ~/Applications/ChatGPT.app'
-# alt-b = 'exec-and-forget open /Applications/Zen.app'
 alt-b = 'exec-and-forget open /Applications/Search.app'
 alt-c = 'exec-and-forget open /Applications/Notion\ Calendar.app'
 alt-d = 'exec-and-forget open /Applications/Figma.app'
-# alt-e = 'exec-and-forget open /Applications/Spark\ Desktop.app'
-alt-e = [
-  'exec-and-forget open ~/Applications/Fastmail.app',
-  'exec-and-forget open ~/Applications/Gmail\ \(Andela\).app',
-]
-alt-m = 'exec-and-forget open ~/Applications/Spotify.app'
+alt-e = 'exec-and-forget open ~/Applications/Chrome\ Apps.localized/Gmail\ \(Andela\).app'
+alt-n = 'exec-and-forget open ~/Applications/Island.app'
 alt-o = 'exec-and-forget open /Applications/OrbStack.app'
-alt-s = 'exec-and-forget open /Applications/Slack.app'
+alt-s = 'exec-and-forget open ~/Applications/Chrome\ Apps.localized/Slack.app'
 alt-t = 'exec-and-forget open /Applications/Rex.app'
-alt-v = 'exec-and-forget open /Applications/Safari.app' # I only use Safari to consume DRM-protected
-alt-x = 'exec-and-forget open ~/Applications/X.app'
 
 alt-ctrl-r = 'exec-and-forget open /Applications/Raycast.app'
 
@@ -210,10 +204,6 @@ if.app-name-regex-substring = '1Password'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'ChatGPT'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-name-regex-substring = 'Finder'
 run = 'layout floating'
 
@@ -226,81 +216,45 @@ if.app-name-regex-substring = 'zoom.us'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Kap'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-name-regex-substring = 'OrbStack'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'TextEdit'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = '^X$' # exact: substrings ignore case, so 'X' caught Rex
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Zen'
+if.app-id = 'com.superlogical.rex'
 run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Search'
-run = 'move-node-to-workspace 1'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'WezTerm'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Ghostty'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'com.superlogical.rex'
-run = 'move-node-to-workspace 2'
+if.app-name-regex-substring = 'Island'
+run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Slack'
-run = 'move-node-to-workspace 3'
+run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Calendar'
-run = 'move-node-to-workspace 3'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Spark'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Mail'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Fastmail'
 run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Gmail'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'Figma'
 run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Safari'
+if.app-name-regex-substring = 'Figma'
 run = 'move-node-to-workspace 6'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Spotify'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 7'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'OBS'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 7'
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'Wave Link'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 7'
