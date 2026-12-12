@@ -14,7 +14,7 @@ Personal macOS configuration files managed with [rcm](https://github.com/thought
 ### Terminal & Multiplexer
 
 - [WezTerm](https://wezfurlong.org/wezterm/) terminal emulator
-- [tmux](https://github.com/tmux/tmux) with vim-style navigation and [sesh](https://github.com/joshmedeski/sesh) session management
+- [Rex](https://www.superlogical.com/rex) with [sesh](https://github.com/joshmedeski/sesh) session management and [worktrunk](https://worktrunk.dev) worktrees
 - [lazygit](https://github.com/jesseduffield/lazygit) and [lazydocker](https://github.com/jesseduffield/lazydocker) integrations
 
 ### Editor
@@ -129,46 +129,6 @@ This will symlink the configuration files to their appropriate locations.
 | `Up/Down` | Volume up/down |
 | `Shift + Down` | Mute |
 
-### tmux
-
-**General**
-
-| Key | Action |
-|-----|--------|
-| `Ctrl + a` | Prefix (instead of Ctrl-b) |
-| `Prefix + c` | New window (in current path) |
-| `Prefix + \|` | Split pane horizontally |
-| `Prefix + -` | Split pane vertically |
-| `Prefix + x` | Kill pane (no confirmation) |
-| `Prefix + m` | Toggle pane zoom |
-| `Prefix + Q` | Kill current session |
-| `Ctrl + h/j/k/l` | Navigate panes (vim-tmux-navigator) |
-
-**Session Management (sesh)**
-
-| Key | Action |
-|-----|--------|
-| `Prefix + K` | Session picker (sesh) |
-| `Prefix + R` | Root session picker |
-| `Prefix + L` | Switch to last session |
-| `Prefix + 9` | Connect to root session |
-
-**Integrations**
-
-| Key | Action |
-|-----|--------|
-| `Prefix + g` | Open lazygit |
-| `Prefix + d` | Open lazydocker |
-| `Prefix + Y` | Run npm script (fzf) |
-| `Prefix + u` | Open URLs (fzf-url) |
-
-**Copy Mode** (vi keys)
-
-| Key | Action |
-|-----|--------|
-| `v` | Begin selection |
-| `y` | Copy selection |
-
 ### WezTerm
 
 **Tmux Shortcuts** (Cmd sends to tmux prefix)
@@ -222,7 +182,6 @@ dotfiles/
 │   ├── sesh/                # sesh session manager
 │   ├── sketchybar/          # SketchyBar status bar
 │   ├── starship.toml        # Starship prompt
-│   ├── tmux/                # tmux configuration
 │   ├── wezterm/             # WezTerm terminal
 │   ├── yazi/                # yazi file manager
 │   └── zsh/                 # Zsh configs, functions, completions

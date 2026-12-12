@@ -1,5 +1,3 @@
-export TMUX_TMPDIR=/tmp
-
 # export CDPATH=.:~:~/Projects:~/Code:~/GitHub
 export LC_ALL="en_US.UTF-8"
 export GOPATH=$HOME/.go

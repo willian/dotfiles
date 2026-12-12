@@ -1,12 +1,6 @@
 -- Autocmds are automatically loaded on the VeryLazy event
 -- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
 
--- Reload tmux after change its configurations
-vim.api.nvim_create_autocmd("BufWritePost", {
-  pattern = { "*tmux.conf" },
-  command = "execute 'silent !tmux source <afile> --silent'",
-})
-
 -- Clear yazi's cache after change its configurations
 vim.api.nvim_create_autocmd("BufWritePost", {
   pattern = { "yazi.toml" },

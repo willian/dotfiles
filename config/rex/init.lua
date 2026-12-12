@@ -39,7 +39,7 @@ popup("lazydocker", "Open lazydocker", { "lazydocker" })
 popup("gh_dash", "Open gh dash", { "mise", "exec", "--", "gh", "dash" })
 popup("sesh_url", "Open URL", { "sesh", "url" }, { 0.2, 0.35, 0.6, 0.3 })
 
--- Worktrees, as tmux's prefix S/D/C popups
+-- Sessions and worktrees
 local bin = os.getenv("HOME") .. "/.config/bin/"
 local mid = { 0.15, 0.2, 0.7, 0.6 }
 popup("session_pick", "Pick session or worktree", { bin .. "session-pick" }, mid)
