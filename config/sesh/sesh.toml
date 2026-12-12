@@ -35,8 +35,3 @@ startup_command = "fastfetch"
 name = " neovim config"
 path = "~/dotfiles/config/nvim"
 startup_command = "nvim -c ':lua Snacks.picker.files()'"
-
-[[session]]
-name = "󰊠 ghostty config"
-path = "~/dotfiles/config/ghostty"
-startup_command = "nvim config.ghostty"

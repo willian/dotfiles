@@ -13,7 +13,6 @@ Personal macOS configuration files managed with [rcm](https://github.com/thought
 
 ### Terminal & Multiplexer
 
-- [WezTerm](https://wezfurlong.org/wezterm/) terminal emulator
 - [Rex](https://www.superlogical.com/rex) with [sesh](https://github.com/joshmedeski/sesh) session management and [worktrunk](https://worktrunk.dev) worktrees
 - [lazygit](https://github.com/jesseduffield/lazygit) and [lazydocker](https://github.com/jesseduffield/lazydocker) integrations
 
@@ -103,7 +102,7 @@ This will symlink the configuration files to their appropriate locations.
 | `Alt + m` | Spotify |
 | `Alt + o` | OrbStack |
 | `Alt + s` | Slack |
-| `Alt + t` | WezTerm |
+| `Alt + t` | Rex |
 | `Alt + v` | Safari |
 | `Alt + x` | X (Twitter) |
 | `Alt + Ctrl + r` | Raycast |
@@ -129,21 +128,31 @@ This will symlink the configuration files to their appropriate locations.
 | `Up/Down` | Volume up/down |
 | `Shift + Down` | Mute |
 
-### WezTerm
+### Rex
 
-**Tmux Shortcuts** (Cmd sends to tmux prefix)
+**Panes**
 
 | Key | Action |
 |-----|--------|
-| `Cmd + 1-9` | Switch to tmux window 1-9 |
-| `Cmd + t` | New tmux window |
-| `Cmd + T` | Break pane to new window |
-| `Cmd + n` | Split pane horizontally |
-| `Cmd + N` | Split pane vertically |
-| `Cmd + w` | Kill pane |
-| `Cmd + k` | Session picker (sesh) |
-| `Cmd + l` | Last session |
+| `Cmd + n` | Split pane right |
+| `Cmd + N` | Split pane down |
+
+**Sessions and Worktrees**
+
+| Key | Action |
+|-----|--------|
+| `Cmd + k` | Pick session or worktree |
+| `Cmd + l` | Switch to last session |
+| `Cmd + S` | Pick or create worktree |
+| `Cmd + D` | Remove worktrees |
+| `Cmd + C` | Remove merged worktrees |
+
+**Tools**
+
+| Key | Action |
+|-----|--------|
 | `Cmd + g` | Open lazygit |
+| `Cmd + G` | Open gh dash |
 | `Cmd + d` | Open lazydocker |
 | `Cmd + o` | Open URLs (sesh url) |
 
@@ -153,17 +162,7 @@ This will symlink the configuration files to their appropriate locations.
 |-----|--------|
 | `Cmd + s` | Save file |
 | `Cmd + p` | Find files |
-| `Cmd + f` | Live grep |
-| `Cmd + R` | Source current file |
-
-**Navigation**
-
-| Key | Action |
-|-----|--------|
-| `Cmd + [` | Go back (Ctrl-o) |
-| `Cmd + ]` | Go forward (Ctrl-i) |
-| `Opt + Left` | Move word left |
-| `Opt + Right` | Move word right |
+| `Cmd + F` | Live grep |
 
 ## Directory Structure
 
@@ -179,10 +178,10 @@ dotfiles/
 │   ├── mise/                # mise runtime manager
 │   ├── nvim/                # Neovim (LazyVim)
 │   ├── opencode/            # OpenCode AI assistant
+│   ├── rex/                 # Rex terminal
 │   ├── sesh/                # sesh session manager
 │   ├── sketchybar/          # SketchyBar status bar
 │   ├── starship.toml        # Starship prompt
-│   ├── wezterm/             # WezTerm terminal
 │   ├── yazi/                # yazi file manager
 │   └── zsh/                 # Zsh configs, functions, completions
 ├── hooks/                   # rcm hooks

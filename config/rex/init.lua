@@ -76,7 +76,7 @@ rex.action({
   end,
 })
 
--- Types text into the focused pane, like Ghostty's `text:` keybinds.
+-- Types text into the focused pane.
 local function send(text)
   return function(ctx)
     rex.block.call(terminal, "write", { block_id = ctx.block_id, data = text })
