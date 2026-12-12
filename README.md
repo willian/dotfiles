@@ -78,12 +78,13 @@ This will symlink the configuration files to their appropriate locations.
 |-----|--------|
 | `Alt + h/j/k/l` | Focus window left/down/up/right |
 | `Alt + Shift + h/j/k/l` | Move window left/down/up/right |
-| `Alt + 1-6` | Switch to workspace |
-| `Alt + Shift + 1-6` | Move window to workspace and follow |
+| `Alt + 1-7` | Switch to workspace |
+| `Alt + Shift + 1-7` | Move window to workspace and follow |
 | `Alt + Tab` | Switch to last workspace |
 | `Alt + Shift + Tab` | Move workspace to next monitor |
 | `Alt + f` | Toggle fullscreen |
 | `Alt + Shift + f` | Toggle floating/tiling |
+| `Alt + w` | Close window |
 | `Alt + /` | Toggle horizontal/vertical tiles |
 | `Alt + ,` | Toggle horizontal/vertical accordion |
 | `Alt + -` | Resize window smaller |
@@ -94,17 +95,14 @@ This will symlink the configuration files to their appropriate locations.
 
 | Key | Action |
 |-----|--------|
-| `Alt + a` | ChatGPT |
-| `Alt + b` | Zen Browser |
+| `Alt + b` | Search (browser) |
 | `Alt + c` | Notion Calendar |
 | `Alt + d` | Figma |
-| `Alt + e` | Spark (email) |
-| `Alt + m` | Spotify |
+| `Alt + e` | Gmail (Andela) |
+| `Alt + n` | Island (work browser) |
 | `Alt + o` | OrbStack |
 | `Alt + s` | Slack |
 | `Alt + t` | Rex |
-| `Alt + v` | Safari |
-| `Alt + x` | X (Twitter) |
 | `Alt + Ctrl + r` | Raycast |
 
 **Database Management**
