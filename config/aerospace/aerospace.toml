@@ -158,7 +158,7 @@ alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 alt-shift-semicolon = 'mode service'
 
 # App launcher
-alt-b = 'exec-and-forget open /Applications/Search.app'
+alt-b = 'exec-and-forget open /Applications/Ardia.app'
 alt-c = 'exec-and-forget open /Applications/Notion\ Calendar.app'
 alt-d = 'exec-and-forget open /Applications/Figma.app'
 alt-e = 'exec-and-forget open ~/Applications/Chrome\ Apps.localized/Gmail\ \(Andela\).app'
@@ -224,7 +224,7 @@ if.app-id = 'com.superlogical.rex'
 run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Search'
+if.app-name-regex-substring = 'Ardia'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
