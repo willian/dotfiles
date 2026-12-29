@@ -1,8 +1,6 @@
 ---
+name: refactor-comments
 description: Review unstaged and staged comments added on the current branch and cut them down to only the strictly necessary, rewriting survivors in plain English.
-allowed-tools: Bash, Read, Edit, Grep, Skill
-model: claude-opus-5-5
-effort: high
 ---
 
 ## Behavior

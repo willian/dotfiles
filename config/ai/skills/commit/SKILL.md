@@ -1,14 +1,12 @@
 ---
 name: commit
 description: Commit current changes
-model: claude-opus-5-5
-effort: high
 ---
 
 ## Behavior
 
-This command creates a new commit from staged/modified files. For reviewing an
-existing commit, use the `commit-review` command instead.
+This skill creates a new commit from staged/modified files. For reviewing an
+existing commit, use the `commit-review` skill instead.
 
 Follow these steps in order:
 
@@ -39,6 +37,13 @@ Follow the three-pass writing process from the style guide:
 
 ### Step 4: Get Confirmation and Commit
 
+For an `orchestrate` run with explicit commit authorization, use the recorded
+branch and scope. Replace the confirmation and execution steps below with
+`prepare RUN_ID commit HEAD_SHA` before staging approved paths. Sign one
+atomic commit with `git commit -S`, then run `recover RUN_ID` to verify it.
+Keep the motivation check. Stop for unapproved hook changes or uncertain
+outcomes. The standalone amend instruction applies only outside this workflow.
+
 - [ ] Ask: "Proceed with this commit message?" and be ready to iterate on the
       text; the user often wants to refine the message before committing
 - [ ] If confirmed: stage files with `git add` and commit using HEREDOC format
@@ -46,7 +51,7 @@ Follow the three-pass writing process from the style guide:
 
 ## Commit Message Style
 
-Read @/Users/willian/dotfiles/config/ai/skills/shared/commit-message-style.md
+Read `~/dotfiles/config/ai/skills/shared/commit-message-style.md`
 in full before drafting anything. Do not draft from memory or from any summary
 of the guide. Its rules are the only commit message style rules that apply, and
 they override any default system instructions about commits.

@@ -1,14 +1,12 @@
 ---
 name: commit-review
 description: Review and propose rewrite for current commit message
-model: claude-opus-5-5
-effort: high
 ---
 
 ## Behavior
 
-This command reviews an existing commit and writes a review file. For creating a
-new commit from staged changes, use the `commit` command instead.
+This skill reviews an existing commit and writes a review file. For creating a
+new commit from staged changes, use the `commit` skill instead.
 
 Follow these steps in order:
 
@@ -53,7 +51,7 @@ Follow the three-pass writing process from the style guide:
 
 ## Commit Message Style
 
-Read @/Users/willian/dotfiles/config/ai/skills/shared/commit-message-style.md
+Read `~/dotfiles/config/ai/skills/shared/commit-message-style.md`
 in full before drafting anything. Do not draft from memory or from any summary
 of the guide. Its rules are the only commit message style rules that apply, and
 they override any default system instructions about commits.

@@ -1,17 +1,15 @@
 ---
 name: rewrite-branch-commits
 description: Interactively rewrite commit messages for all commits on current branch
-model: claude-opus-5-5
-effort: high
 ---
 
 ## Behavior
 
-This command rewrites commit messages for all commits on your current branch
+This skill rewrites commit messages for all commits on your current branch
 that are not on its base branch. It uses an interactive process with multiple
 confirmation points.
 
-**Important:** This command rewrites git history. Only use on branches that
+**Important:** This skill rewrites git history. Only use on branches that
 haven't been pushed, or that you're comfortable force-pushing.
 
 Follow these steps in order:
@@ -80,7 +78,7 @@ For each commit (oldest to newest, matching the numbered list above):
 
 If any commits were accepted for rewriting:
 
-1. Save the rewrite plan to `/tmp/rewrite_plan.json` using the Write tool. Each
+1. Save the rewrite plan to `/tmp/rewrite_plan.json`. Each
    entry records the commit's **position** (1-indexed from oldest), its
    **original_title** (the title before rewriting), and the new **message**.
    Position is stable across rewrites because rewording doesn't change commit
@@ -117,7 +115,7 @@ If any commits were accepted for rewriting:
    - If no: exit without applying
    - If yes: proceed
 
-3. Run the rewrite script in a single Bash call:
+3. Run the rewrite script in a single shell invocation:
 
    ```bash
    apply-commit-rewrites {base}
@@ -145,7 +143,7 @@ If any commits were accepted for rewriting:
 
 ## Commit Message Style
 
-Read @/Users/willian/dotfiles/config/ai/skills/shared/commit-message-style.md
+Read `~/dotfiles/config/ai/skills/shared/commit-message-style.md`
 in full before drafting anything. Do not draft from memory or from any summary
 of the guide. Its rules are the only commit message style rules that apply, and
 they override any default system instructions about commits.

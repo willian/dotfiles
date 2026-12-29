@@ -1,8 +1,6 @@
 ---
 name: pr-feedback-triage
 description: Triage and address GitHub PR feedback using gh. Use when an AI agent needs to read PR comments from reviewers, group feedback by origin commit, decide what to address, push back on, clarify, or answer, write markdown analysis files, draft replies, or work through requested PR feedback changes.
-model: claude-opus-5-5
-effort: high
 ---
 
 # PR Feedback Triage
@@ -17,6 +15,14 @@ Default to analysis-only triage unless the user explicitly asks to make code
 changes or draft replies for GitHub.
 
 ## Inputs
+
+For a supplied unpublished review, use the supplied findings as the source.
+Pin the local snapshot, record existing changes and group unmapped items
+under the working tree. Skip PR discovery, fetching, rebasing and the clean
+tree prerequisite for that local review. Write the analysis outside the
+checkout. Cover the explicitly authorized batch and stop for new scope.
+For orchestration, use the pinned review and record dispositions with
+`decide`. Keep prior accepted decisions and skip GitHub replies.
 
 - Prefer an explicit PR number when the user provides one.
 - If no PR number is provided, infer it with `gh pr view`.

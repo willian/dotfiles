@@ -1,13 +1,15 @@
 ---
 name: pr-create
 description: Generate PR title and description
-model: claude-opus-5-5
-effort: high
 ---
 
 ## Behavior
 
 Follow these steps in order:
+
+For an authorized `orchestrate` run, replace Step 1's base discovery and
+fetch with the recorded base SHA and approved PR base branch. Compare the
+full pinned range. Stop on dirty files or any mismatch.
 
 ### Step 1: Gather Branch Context
 
@@ -45,6 +47,13 @@ Follow these steps in order:
 - [ ] Display simplified version with "**Second pass (simplified):**" label
 
 ### Step 5: Output for User
+
+For an `orchestrate` run with explicit draft PR authorization, replace the
+confirmation and command below with `prepare RUN_ID draft CANDIDATE_SHA`.
+Use `gh pr create --draft --repo OWNER/REPO --head BRANCH --base BASE`
+with the recorded values and reviewed title and body. Run `recover RUN_ID`
+to verify and record the PR. Keep the drafting and review steps. Stop on an
+uncertain outcome and reconcile before any retry.
 
 - [ ] Display the final PR title and description in a clean, copy-paste ready format
 - [ ] Display the `gh pr create` command with the title and description using HEREDOC format

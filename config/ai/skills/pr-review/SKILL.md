@@ -1,19 +1,36 @@
 ---
 name: pr-review
 description: Review current branch code changes and generate a review report for each commit
-model: claude-opus-5-5
-effort: high
 ---
 
 # PR Review Command
 
 ## Behavior
 
-This command reviews each commit on the current branch, then the PR as a whole.
+This skill reviews each commit on the current branch, then the PR as a whole.
 It never checks out other commits: read commit content with `git show`, so the
 working tree and branch never change.
 
 Follow these steps in order:
+
+For an authorized `orchestrate` review, these instructions replace the
+corresponding standalone steps below.
+
+- Replace Step 1 with a clean-tree and HEAD check against the supplied signed
+  candidate. Use the pinned base SHA, approved plan and supplied PR identity.
+  Skip fetching, upstream selection and default branch discovery.
+- In Step 2, skip the commit-list confirmation and report-file checks. Use
+  the supplied requirement sources. Record inaccessible evidence as coverage
+  gaps. Stop for missing required skills.
+- Keep Steps 3 and 4 and all five passes in Step 5. Use the report templates
+  as in-memory checklists. Run `ponytail-review` on each commit and `ponytail`
+  on the final review.
+- Replace Steps 6 and 7 with a structured handoff. Verify HEAD again and use
+  the orchestrator's pinned PR evidence. Return the verdict, rationale,
+  verified findings, coverage gaps, full reviewed SHAs and Ponytail results.
+- In Step 8, reread and refine the handoff in memory using `writing-voice`.
+  Skip all file creation, rereading, saving, path reporting and the standalone
+  output checklist. Return only the requested schema.
 
 ### Step 1: Verify Branch Status
 
@@ -107,7 +124,7 @@ For each commit (oldest to newest):
       message
 - [ ] Review whether the commit message accurately describes the diff
 - [ ] Check the commit message against
-      @/Users/willian/dotfiles/config/ai/skills/shared/commit-message-style.md
+      `~/dotfiles/config/ai/skills/shared/commit-message-style.md`
 - [ ] Flag commit-message issues when:
   - [ ] The title or body says something not supported by the diff
   - [ ] The message only says what changed but misses why it changed
@@ -117,7 +134,7 @@ For each commit (oldest to newest):
         diff
 - [ ] For each file in the commit, analyze the changes for every category in
       the Issue Categories section
-- [ ] **Required, never skip:** run the `ponytail:ponytail-review` skill on the
+- [ ] **Required, never skip:** run the `ponytail-review` skill on the
       commit. If the skill is not installed, say so in the final output instead
       of skipping it silently
 - [ ] Record findings with specific line numbers
@@ -241,7 +258,7 @@ For every comment that includes `(Line {n})` or `(Lines {n}-{m})`:
 - [ ] Check that each blocking comment has no prefix and each other comment has
       `Non-blocking:` or `Nit:`
 - [ ] Check that the commit message note matches the actual diff and follows
-      @/Users/willian/dotfiles/config/ai/skills/shared/commit-message-style.md
+      `~/dotfiles/config/ai/skills/shared/commit-message-style.md`
 
 Create a markdown file named `pr-review-{index}-{short-hash}.md` in the
 repository root with this structure. Skip categories with no findings:
