@@ -1,0 +1,25 @@
+{
+  "active": "claude",
+  "max_fix_rounds": 3,
+  "agents": {
+    "sol": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "high"},
+    "opus": {"provider": "claude", "model": "claude-opus-5-5", "effort": "high"},
+    "neon": {"provider": "agy", "model": "gemini-4-neon-high", "effort": "high"}
+  },
+  "profiles": {
+    "claude": {
+      "orchestrator": "sol",
+      "implementer": "opus",
+      "reviewer": "sol",
+      "verifier": "sol",
+      "acceptance": "opus"
+    },
+    "gemini": {
+      "orchestrator": "sol",
+      "implementer": "neon",
+      "reviewer": "sol",
+      "verifier": "sol",
+      "acceptance": "neon"
+    }
+  }
+}
